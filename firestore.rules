@@ -1,0 +1,95 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function login() {
+      return request.auth != null;
+    }
+
+    function admin() {
+      return login() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Data akun. Pembeli hanya membuat dokumennya sendiri dengan peran
+    // 'pembeli'. Peran admin hanya diatur manual lewat Firebase Console.
+    match /users/{uid} {
+      allow read: if login() && (request.auth.uid == uid || admin());
+      allow create: if login()
+        && request.auth.uid == uid
+        && request.resource.data.role == 'pembeli';
+      allow update, delete: if false;
+    }
+
+    // Transaksi. Pembeli hanya membaca miliknya; admin membaca semuanya.
+    match /orders/{orderId} {
+      allow read: if login() && (resource.data.userId == request.auth.uid || admin());
+
+      allow create: if login()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'Menunggu'
+        && request.resource.data.statusBayar == 'Belum Bayar';
+
+      // Admin: ubah status pesanan dan status pembayaran.
+      // Pembeli: hanya mengajukan bukti (Belum Bayar/Ditolak -> Menunggu Verifikasi).
+      allow update: if (admin()
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['status', 'statusBayar']))
+        || (login()
+          && resource.data.userId == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['statusBayar'])
+          && request.resource.data.statusBayar == 'Menunggu Verifikasi'
+          && resource.data.statusBayar in ['Belum Bayar', 'Ditolak']);
+
+      allow delete: if false;
+    }
+
+    // Bukti transfer (id dokumen = id pesanan). Hanya pemilik pesanan dan admin.
+    match /bukti_bayar/{orderId} {
+      allow read: if login() && (resource.data.ownerId == request.auth.uid || admin());
+      allow create, update: if login()
+        && request.resource.data.ownerId == request.auth.uid
+        && get(/databases/$(database)/documents/orders/$(orderId)).data.userId == request.auth.uid
+        && request.resource.data.gambarBase64.size() < 900000;
+      allow delete: if false;
+    }
+
+    // QR Profil. Penemu membaca SATU dokumen lewat id acak di QR (get), tanpa
+    // bisa menelusuri daftar. Hanya pemilik yang boleh membuat, mengubah,
+    // dan mencabut. QR hanya dapat diaktifkan bila persetujuan = true.
+    match /qr_profiles/{qrId} {
+      allow get: if true;
+      allow list: if login() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if login()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.aktif == true
+        && request.resource.data.persetujuan == true;
+
+      allow update: if login()
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == resource.data.ownerId
+        && (request.resource.data.aktif == false
+            || request.resource.data.persetujuan == true);
+
+      allow delete: if false;
+    }
+
+    // Katalog produk: pembeli yang login boleh membaca, hanya admin yang
+    // boleh menambah, mengubah, dan menghapus.
+    match /products/{produkId} {
+      allow read: if login();
+      allow create, update: if admin()
+        && request.resource.data.gambar.size() < 800000;
+      allow delete: if admin();
+    }
+
+    // Pengaturan toko (rekening dan WhatsApp): dibaca pembeli, diubah admin.
+    match /pengaturan/{dokumen} {
+      allow read: if login();
+      allow write: if admin();
+    }
+  }
+}

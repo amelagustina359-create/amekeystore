@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://firestore.googleapis.com; img-src data:">
+<title>AmeKey - Barang Ditemukan</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #FAF8F3; color: #0F5251; }
+  main { max-width: 420px; margin: 0 auto; padding: 24px 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .kartu { background: #fff; border-radius: 16px; padding: 16px; margin-top: 16px; }
+  .label { font-size: 12px; color: #5b7f7e; margin-top: 12px; }
+  .nilai { font-size: 18px; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
+  a.tombol { display: block; text-align: center; background: #1FA391; color: #fff; text-decoration: none;
+             padding: 14px; border-radius: 14px; font-weight: 600; margin-top: 16px; }
+  .kecil { font-size: 12px; color: #5b7f7e; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AmeKey</h1>
+  <div id="isi" class="kartu">Memuat...</div>
+  <p class="kecil">Data ini ditampilkan atas persetujuan pemilik AmeKey.
+     Mohon gunakan hanya untuk mengembalikan barang.</p>
+</main>
+<script>
+// ISI dengan Project ID Firebase-mu (Project settings > General).
+var PROJECT_ID = 'ISI_PROJECT_ID_FIREBASE';
+
+var isi = document.getElementById('isi');
+
+function tampil(teks) { isi.textContent = teks; }
+
+function baris(label, nilai) {
+  var l = document.createElement('div'); l.className = 'label'; l.textContent = label;
+  var n = document.createElement('div'); n.className = 'nilai'; n.textContent = nilai;
+  isi.appendChild(l); isi.appendChild(n);
+}
+
+function teks(f, k) { return f && f[k] && f[k].stringValue ? f[k].stringValue : ''; }
+
+var id = new URLSearchParams(location.search).get('id') || '';
+if (!/^[A-Za-z0-9]{10,40}$/.test(id)) {
+  tampil('QR tidak valid.');
+} else {
+  var alamat = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(PROJECT_ID) +
+               '/databases/(default)/documents/qr_profiles/' + id;
+  fetch(alamat).then(function (r) {
+    if (!r.ok) throw new Error('tidak ditemukan');
+    return r.json();
+  }).then(function (dok) {
+    var f = dok.fields || {};
+    var aktif = f.aktif && f.aktif.booleanValue === true;
+    var setuju = f.persetujuan && f.persetujuan.booleanValue === true;
+    if (!aktif || !setuju) { tampil('QR ini tidak aktif.'); return; }
+    isi.textContent = '';
+    baris('Barang ini milik', teks(f, 'nama') || '-');
+    if (teks(f, 'pesan')) baris('Pesan dari pemilik', teks(f, 'pesan'));
+    var wa = teks(f, 'noWa').replace(/[^0-9]/g, '');
+    if (wa) {
+      if (wa.charAt(0) === '0') wa = '62' + wa.slice(1);
+      var a = document.createElement('a');
+      a.className = 'tombol';
+      a.textContent = 'Hubungi pemilik via WhatsApp';
+      a.href = 'https://wa.me/' + wa + '?text=' +
+               encodeURIComponent('Halo, saya menemukan barang Anda yang memakai AmeKey.');
+      a.rel = 'noopener';
+      isi.appendChild(a);
+    }
+  }).catch(function () {
+    tampil('QR tidak ditemukan atau tidak aktif.');
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "898052173375",
+    "project_id": "amekey-store",
+    "storage_bucket": "amekey-store.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:898052173375:android:7848d2841e56f22920d28a",
+        "android_client_info": {
+          "package_name": "id.ac.uinjambi.si5c.amekeystore"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-3WzuaeBlPWi2U3MJaNk-AUk72TkFIHo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

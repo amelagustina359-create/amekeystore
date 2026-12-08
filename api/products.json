@@ -1,0 +1,157 @@
+{
+  "produk": [
+    {
+      "id": "std-mint",
+      "nama": "AmeKey Standar Hijau Mint",
+      "kategori": "Standar",
+      "harga": 15000,
+      "harga_mulai_dari": false,
+      "deskripsi": "AmeKey Standar warna Hijau Mint. Desain minimalis dengan pilihan warna pastel yang cocok untuk semua gaya. Bahan akrilik premium (tahan lama), QR Code personal yang unik untuk setiap pemilik, ringan dan mudah dibawa.",
+      "gambar": "https://raw.githubusercontent.com/amelagustina359-create/amekeystore/main/api/images/std-mint.jpg",
+      "warna": [
+        "Hijau Mint"
+      ],
+      "bentuk": []
+    },
+    {
+      "id": "std-pink",
+      "nama": "AmeKey Standar Pink",
+      "kategori": "Standar",
+      "harga": 15000,
+      "harga_mulai_dari": false,
+      "deskripsi": "AmeKey Standar warna Pink. Desain minimalis dengan pilihan warna pastel yang cocok untuk semua gaya. Bahan akrilik premium (tahan lama), QR Code personal yang unik untuk setiap pemilik, ringan dan mudah dibawa.",
+      "gambar": "https://raw.githubusercontent.com/amelagustina359-create/amekeystore/main/api/images/std-pink.jpg",
+      "warna": [
+        "Pink"
+      ],
+      "bentuk": []
+    },
+    {
+      "id": "std-ungu",
+      "nama": "AmeKey Standar Ungu",
+      "kategori": "Standar",
+      "harga": 15000,
+      "harga_mulai_dari": false,
+      "deskripsi": "AmeKey Standar warna Ungu. Desain minimalis dengan pilihan warna pastel yang cocok untuk semua gaya. Bahan akrilik premium (tahan lama), QR Code personal yang unik untuk setiap pemilik, ringan dan mudah dibawa.",
+      "gambar": "https://raw.githubusercontent.com/amelagustina359-create/amekeystore/main/api/images/std-ungu.jpg",
+      "warna": [
+        "Ungu"
+      ],
+      "bentuk": []
+    },
+    {
+      "id": "std-hitam",
+      "nama": "AmeKey Standar Hitam",
+      "kategori": "Standar",
+      "harga": 15000,
+      "harga_mulai_dari": false,
+      "deskripsi": "AmeKey Standar warna Hitam. Desain minimalis dengan pilihan warna pastel yang cocok untuk semua gaya. Bahan akrilik premium (tahan lama), QR Code personal yang unik untuk setiap pemilik, ringan dan mudah dibawa.",
+      "gambar": "https://raw.githubusercontent.com/amelagustina359-create/amekeystore/main/api/images/std-hitam.jpg",
+      "warna": [
+        "Hitam"
+      ],
+      "bentuk": []
+    },
+    {
+      "id": "std-putih",
+      "nama": "AmeKey Standar Putih",
+      "kategori": "Standar",
+      "harga": 15000,
+      "harga_mulai_dari": false,
+      "deskripsi": "AmeKey Standar warna Putih. Desain minimalis dengan pilihan warna pastel yang cocok untuk semua gaya. Bahan akrilik premium (tahan lama), QR Code personal yang unik untuk setiap pemilik, ringan dan mudah dibawa.",
+      "gambar": "https://raw.githubusercontent.com/amelagustina359-create/amekeystore/main/api/images/std-putih.jpg",
+      "warna": [
+        "Putih"
+      ],
+      "bentuk": []
+    },
+    {
+      "id": "cus-hati",
+      "nama": "AmeKey Custom Hati",
+      "kategori": "Custom",
+      "harga": 20000,
+      "harga_mulai_dari": true,
+      "deskripsi": "AmeKey Custom bentuk Hati. Buat AmeKey sesuai gaya dan karaktermu. Pilih warna, lalu tambahkan nama atau inisial, gambar atau karakter, atau pesan spesial. QR Code personal untuk setiap pemilik.",
+      "gambar": "https://raw.githubusercontent.com/amelagustina359-create/amekeystore/main/api/images/cus-hati.jpg",
+      "warna": [
+        "Mint",
+        "Pink",
+        "Ungu",
+        "Hitam",
+        "Putih",
+        "Cream",
+        "Biru",
+        "Merah"
+      ],
+      "bentuk": [
+        "Hati"
+      ]
+    },
+    {
+      "id": "cus-bulat",
+      "nama": "AmeKey Custom Bulat",
+      "kategori": "Custom",
+      "harga": 20000,
+      "harga_mulai_dari": true,
+      "deskripsi": "AmeKey Custom bentuk Bulat. Buat AmeKey sesuai gaya dan karaktermu. Pilih warna, lalu tambahkan nama atau inisial, gambar atau karakter, atau pesan spesial. QR Code personal untuk setiap pemilik.",
+      "gambar": "https://raw.githubusercontent.com/amelagustina359-create/amekeystore/main/api/images/cus-bulat.jpg",
+      "warna": [
+        "Mint",
+        "Pink",
+        "Ungu",
+        "Hitam",
+        "Putih",
+        "Cream",
+        "Biru",
+        "Merah"
+      ],
+      "bentuk": [
+        "Bulat"
+      ]
+    },
+    {
+      "id": "cus-bunga",
+      "nama": "AmeKey Custom Bunga",
+      "kategori": "Custom",
+      "harga": 20000,
+      "harga_mulai_dari": true,
+      "deskripsi": "AmeKey Custom bentuk Bunga. Buat AmeKey sesuai gaya dan karaktermu. Pilih warna, lalu tambahkan nama atau inisial, gambar atau karakter, atau pesan spesial. QR Code personal untuk setiap pemilik.",
+      "gambar": "https://raw.githubusercontent.com/amelagustina359-create/amekeystore/main/api/images/cus-bunga.jpg",
+      "warna": [
+        "Mint",
+        "Pink",
+        "Ungu",
+        "Hitam",
+        "Putih",
+        "Cream",
+        "Biru",
+        "Merah"
+      ],
+      "bentuk": [
+        "Bunga"
+      ]
+    },
+    {
+      "id": "cus-persegi",
+      "nama": "AmeKey Custom Persegi Panjang",
+      "kategori": "Custom",
+      "harga": 20000,
+      "harga_mulai_dari": true,
+      "deskripsi": "AmeKey Custom bentuk Persegi Panjang. Buat AmeKey sesuai gaya dan karaktermu. Pilih warna, lalu tambahkan nama atau inisial, gambar atau karakter, atau pesan spesial. QR Code personal untuk setiap pemilik.",
+      "gambar": "https://raw.githubusercontent.com/amelagustina359-create/amekeystore/main/api/images/cus-persegi.jpg",
+      "warna": [
+        "Mint",
+        "Pink",
+        "Ungu",
+        "Hitam",
+        "Putih",
+        "Cream",
+        "Biru",
+        "Merah"
+      ],
+      "bentuk": [
+        "Persegi Panjang"
+      ]
+    }
+  ]
+}

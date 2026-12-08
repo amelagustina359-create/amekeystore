@@ -1,30 +1,39 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:amekeystore/main.dart';
+import 'package:amekeystore/screens/login_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:amekeystore/main.dart';
-
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Halaman login menampilkan nama AmeKey Store', (tester) async {
+    await tester.pumpWidget(const AmekeyApp(home: LoginScreen()));
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('AmeKey Store'), findsOneWidget);
+    expect(find.text('Terhubung, Ditemukan, Kembali.'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('Login dengan kolom kosong menampilkan pesan kesalahan', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const AmekeyApp(home: LoginScreen()));
+
+    final tombol = find.widgetWithText(FilledButton, 'Masuk');
+    await tester.ensureVisible(tombol);
+    await tester.tap(tombol);
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Email wajib diisi'), findsOneWidget);
+    expect(find.text('Kata sandi wajib diisi'), findsOneWidget);
+  });
+
+  testWidgets('Beralih ke mode daftar menampilkan kolom nama', (tester) async {
+    await tester.pumpWidget(const AmekeyApp(home: LoginScreen()));
+
+    final beralih = find.text('Belum punya akun? Daftar');
+    await tester.ensureVisible(beralih);
+    await tester.tap(beralih);
+    await tester.pump();
+
+    expect(find.text('Nama'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Daftar'), findsOneWidget);
   });
 }

@@ -1,0 +1,51 @@
+name: Build APK dan Web
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      # Bila folder android/ atau web/ belum di-commit, dibuat di sini lalu
+      # dikonfigurasi oleh tool/setup_android.dart (nama, izin internet, minSdk).
+      - name: Siapkan folder android dan web
+        run: |
+          if [ ! -d android ] || [ ! -d web ]; then
+            flutter create --platforms=android,web --org com.amekey --project-name amekeystore .
+          fi
+          dart run tool/setup_android.dart --tanpa-flutter
+
+      - run: dart run flutter_launcher_icons
+      - run: dart format --output=none --set-exit-if-changed lib
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build apk --release
+      - run: flutter build web --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amekey-store-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amekey-store-web
+          path: build/web
