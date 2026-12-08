@@ -1,4 +1,4 @@
-/// Aturan validasi form. Mengembalikan pesan kesalahan, atau null bila valid.
+// Aturan validasi form. Mengembalikan pesan kesalahan, atau null bila valid.
 
 String? validasiEmail(String? nilai) {
   final teks = (nilai ?? '').trim();

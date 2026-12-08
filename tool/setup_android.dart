@@ -128,8 +128,9 @@ void _ubahAppGradle() {
       (m) =>
           m.group(1) != null && !modeKts ? 'minSdkVersion 23' : 'minSdk = 23',
     );
-  } else if (!RegExp(r'minSdk(Version)?\s*=?\s*(2[3-9]|[3-9]\d)')
-      .hasMatch(isi)) {
+  } else if (!RegExp(
+    r'minSdk(Version)?\s*=?\s*(2[3-9]|[3-9]\d)',
+  ).hasMatch(isi)) {
     _perluManual.add('Atur minSdk = 23 (atau lebih) di ${berkas.path}.');
   }
 

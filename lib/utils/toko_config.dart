@@ -1,6 +1,6 @@
-/// Nilai awal (cadangan) pengaturan toko. Rekening dan WhatsApp toko sebaiknya
-/// diisi admin lewat menu Pengaturan Toko di aplikasi, bukan dengan mengubah
-/// berkas ini.
+// Nilai awal (cadangan) pengaturan toko. Rekening dan WhatsApp toko sebaiknya
+// diisi admin lewat menu Pengaturan Toko di aplikasi, bukan dengan mengubah
+// berkas ini.
 
 /// Nomor WhatsApp toko, format internasional tanpa tanda +
 /// (contoh: 6281234567890). Bila kosong, aplikasi memakai [tautanWaTokoCadangan].

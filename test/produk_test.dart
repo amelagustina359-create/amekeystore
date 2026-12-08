@@ -67,12 +67,13 @@ void main() {
 
   group('Data katalog api/products.json', () {
     test('berisi 9 produk dengan harga dan gambar terisi', () {
-      final isi = jsonDecode(
-        File('api/products.json').readAsStringSync(),
-      ) as Map<String, dynamic>;
-      final daftar = (isi['produk'] as List<dynamic>)
-          .map((e) => Produk.fromJson(e as Map<String, dynamic>))
-          .toList();
+      final isi =
+          jsonDecode(File('api/products.json').readAsStringSync())
+              as Map<String, dynamic>;
+      final daftar =
+          (isi['produk'] as List<dynamic>)
+              .map((e) => Produk.fromJson(e as Map<String, dynamic>))
+              .toList();
 
       expect(daftar.length, 9);
       expect(daftar.where((p) => p.kategori == 'Standar').length, 5);
