@@ -29,8 +29,8 @@ class KeranjangScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(16),
                   itemCount: keranjang.items.length,
                   separatorBuilder: (context, i) => const SizedBox(height: 12),
-                  itemBuilder: (context, i) =>
-                      _BarisKeranjang(item: keranjang.items[i]),
+                  itemBuilder:
+                      (context, i) => _BarisKeranjang(item: keranjang.items[i]),
                 ),
               ),
               SafeArea(
@@ -133,15 +133,15 @@ class _BarisKeranjang extends StatelessWidget {
                 children: [
                   IconButton(
                     visualDensity: VisualDensity.compact,
-                    onPressed: () =>
-                        keranjang.ubahJumlah(item, item.jumlah - 1),
+                    onPressed:
+                        () => keranjang.ubahJumlah(item, item.jumlah - 1),
                     icon: const Icon(Icons.remove_circle_outline),
                   ),
                   Text('${item.jumlah}'),
                   IconButton(
                     visualDensity: VisualDensity.compact,
-                    onPressed: () =>
-                        keranjang.ubahJumlah(item, item.jumlah + 1),
+                    onPressed:
+                        () => keranjang.ubahJumlah(item, item.jumlah + 1),
                     icon: const Icon(Icons.add_circle_outline),
                   ),
                 ],

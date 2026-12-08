@@ -10,12 +10,13 @@ String normalisasiNomor(String hp) {
 
 /// Teks detail pesanan yang dikirim ke WhatsApp toko.
 String teksPesananWa(Pesanan p) {
-  final b = StringBuffer()
-    ..writeln('Halo AmeKey Store, saya ingin menanyakan pesanan saya.')
-    ..writeln()
-    ..writeln('No. pesanan: ${p.nomorPesanan}')
-    ..writeln('Tanggal: ${formatTanggalJam(p.tanggal)}')
-    ..writeln('Produk:');
+  final b =
+      StringBuffer()
+        ..writeln('Halo AmeKey Store, saya ingin menanyakan pesanan saya.')
+        ..writeln()
+        ..writeln('No. pesanan: ${p.nomorPesanan}')
+        ..writeln('Tanggal: ${formatTanggalJam(p.tanggal)}')
+        ..writeln('Produk:');
   for (final item in p.items) {
     final bentuk = item.bentuk.isEmpty ? '' : ', ${item.bentuk}';
     b.writeln(

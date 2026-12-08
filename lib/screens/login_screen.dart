@@ -154,24 +154,26 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 20),
                   FilledButton(
                     onPressed: _memuat ? null : _kirim,
-                    child: _memuat
-                        ? const SizedBox(
-                            width: 22,
-                            height: 22,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : Text(_modeDaftar ? 'Daftar' : 'Masuk'),
+                    child:
+                        _memuat
+                            ? const SizedBox(
+                              width: 22,
+                              height: 22,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                            : Text(_modeDaftar ? 'Daftar' : 'Masuk'),
                   ),
                   const SizedBox(height: 8),
                   TextButton(
-                    onPressed: _memuat
-                        ? null
-                        : () {
-                            setState(() {
-                              _modeDaftar = !_modeDaftar;
-                              _error = null;
-                            });
-                          },
+                    onPressed:
+                        _memuat
+                            ? null
+                            : () {
+                              setState(() {
+                                _modeDaftar = !_modeDaftar;
+                                _error = null;
+                              });
+                            },
                     child: Text(
                       _modeDaftar
                           ? 'Sudah punya akun? Masuk'

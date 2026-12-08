@@ -37,22 +37,23 @@ class _BerandaScreenState extends State<BerandaScreen> {
   Future<void> _konfirmasiKeluar() async {
     final yakin = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Keluar dari akun?'),
-        content: const Text(
-          'Keranjang yang belum di-checkout akan dikosongkan.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Batal'),
+      builder:
+          (context) => AlertDialog(
+            title: const Text('Keluar dari akun?'),
+            content: const Text(
+              'Keranjang yang belum di-checkout akan dikosongkan.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('Batal'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: const Text('Keluar'),
+              ),
+            ],
           ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Keluar'),
-          ),
-        ],
-      ),
     );
     if (yakin == true) await AuthService.keluar();
   }
@@ -76,15 +77,16 @@ class _BerandaScreenState extends State<BerandaScreen> {
           ),
           ListenableBuilder(
             listenable: keranjang,
-            builder: (context, _) => IconButton(
-              tooltip: 'Keranjang',
-              icon: Badge(
-                label: Text('${keranjang.jumlahItem}'),
-                isLabelVisible: keranjang.jumlahItem > 0,
-                child: const Icon(Icons.shopping_cart_outlined),
-              ),
-              onPressed: () => _buka(const KeranjangScreen()),
-            ),
+            builder:
+                (context, _) => IconButton(
+                  tooltip: 'Keranjang',
+                  icon: Badge(
+                    label: Text('${keranjang.jumlahItem}'),
+                    isLabelVisible: keranjang.jumlahItem > 0,
+                    child: const Icon(Icons.shopping_cart_outlined),
+                  ),
+                  onPressed: () => _buka(const KeranjangScreen()),
+                ),
           ),
           IconButton(
             tooltip: 'Keluar',
@@ -151,9 +153,12 @@ class _BerandaScreenState extends State<BerandaScreen> {
                     child: CircularProgressIndicator(color: warnaUtama),
                   );
                 }
-                final daftar = snapshot.data!
-                    .where((p) => _filter == 'Semua' || p.kategori == _filter)
-                    .toList();
+                final daftar =
+                    snapshot.data!
+                        .where(
+                          (p) => _filter == 'Semua' || p.kategori == _filter,
+                        )
+                        .toList();
                 if (daftar.isEmpty) {
                   return const Center(child: Text('Belum ada produk'));
                 }

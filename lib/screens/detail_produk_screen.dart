@@ -157,9 +157,8 @@ class _DetailProdukScreenState extends State<DetailProdukScreen> {
                     ),
                     const Spacer(),
                     IconButton(
-                      onPressed: _jumlah > 1
-                          ? () => setState(() => _jumlah--)
-                          : null,
+                      onPressed:
+                          _jumlah > 1 ? () => setState(() => _jumlah--) : null,
                       icon: const Icon(Icons.remove_circle_outline),
                     ),
                     Text('$_jumlah', style: const TextStyle(fontSize: 16)),

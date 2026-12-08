@@ -138,10 +138,11 @@ class PesananCard extends StatelessWidget {
             ),
             PopupMenuButton<String>(
               onSelected: (status) => _ubahStatus(context, status),
-              itemBuilder: (context) => [
-                for (final s in daftarStatus)
-                  PopupMenuItem<String>(value: s, child: Text(s)),
-              ],
+              itemBuilder:
+                  (context) => [
+                    for (final s in daftarStatus)
+                      PopupMenuItem<String>(value: s, child: Text(s)),
+                  ],
               child: Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 14,

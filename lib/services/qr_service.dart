@@ -29,16 +29,17 @@ class QrService {
     required String noWa,
   }) {
     final ref = id == null ? _koleksi.doc() : _koleksi.doc(id);
-    final data = QrProfil(
-      id: ref.id,
-      ownerId: uid,
-      aktif: true,
-      persetujuan: true,
-      persetujuanPada: DateTime.now(),
-      nama: nama,
-      pesan: pesan,
-      noWa: noWa,
-    ).toMap();
+    final data =
+        QrProfil(
+          id: ref.id,
+          ownerId: uid,
+          aktif: true,
+          persetujuan: true,
+          persetujuanPada: DateTime.now(),
+          nama: nama,
+          pesan: pesan,
+          noWa: noWa,
+        ).toMap();
     return id == null ? ref.set(data) : ref.update(data);
   }
 
