@@ -33,7 +33,10 @@ void main() {
     await tester.tap(beralih);
     await tester.pump();
 
-    expect(find.text('Nama'), findsOneWidget);
-    expect(find.widgetWithText(FilledButton, 'Daftar'), findsOneWidget);
+    expect(find.text('Nama lengkap'), findsOneWidget);
+    expect(
+      find.widgetWithText(FilledButton, 'Daftar Sekarang'),
+      findsOneWidget,
+    );
   });
 }
