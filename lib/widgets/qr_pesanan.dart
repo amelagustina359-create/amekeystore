@@ -14,43 +14,44 @@ import '../utils/whatsapp.dart';
 void tampilkanQrDialog(BuildContext context, QrProfil p) {
   showDialog<void>(
     context: context,
-    builder: (dialog) => AlertDialog(
-      title: Text(p.nama),
-      content: SizedBox(
-        width: 300,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            QrImageView(
-              data: tautanTemu(p.id),
-              size: 260,
-              backgroundColor: Colors.white,
+    builder:
+        (dialog) => AlertDialog(
+          title: Text(p.nama),
+          content: SizedBox(
+            width: 300,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                QrImageView(
+                  data: tautanTemu(p.id),
+                  size: 260,
+                  backgroundColor: Colors.white,
+                ),
+                const SizedBox(height: 8),
+                SelectableText(
+                  tautanTemu(p.id),
+                  style: const TextStyle(fontSize: 11),
+                ),
+              ],
             ),
-            const SizedBox(height: 8),
-            SelectableText(
-              tautanTemu(p.id),
-              style: const TextStyle(fontSize: 11),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () async {
+                final messenger = ScaffoldMessenger.of(dialog);
+                await Clipboard.setData(ClipboardData(text: tautanTemu(p.id)));
+                messenger.showSnackBar(
+                  const SnackBar(content: Text('Tautan QR disalin')),
+                );
+              },
+              child: const Text('Salin tautan'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(dialog),
+              child: const Text('Tutup'),
             ),
           ],
         ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () async {
-            final messenger = ScaffoldMessenger.of(dialog);
-            await Clipboard.setData(ClipboardData(text: tautanTemu(p.id)));
-            messenger.showSnackBar(
-              const SnackBar(content: Text('Tautan QR disalin')),
-            );
-          },
-          child: const Text('Salin tautan'),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(dialog),
-          child: const Text('Tutup'),
-        ),
-      ],
-    ),
   );
 }
 

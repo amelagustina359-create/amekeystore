@@ -30,9 +30,8 @@ class QrService {
   /// Seluruh QR aktif (hanya admin yang boleh membaca daftar ini).
   static Stream<List<QrProfil>> semuaAktif() {
     return _koleksi.where('aktif', isEqualTo: true).snapshots().map((s) {
-      final daftar = s.docs
-          .map((d) => QrProfil.fromMap(d.id, d.data()))
-          .toList();
+      final daftar =
+          s.docs.map((d) => QrProfil.fromMap(d.id, d.data())).toList();
       final awal = DateTime(2000);
       daftar.sort(
         (a, b) =>
@@ -45,10 +44,8 @@ class QrService {
   /// Email akun pemilik QR, agar admin tahu QR ini milik pembeli yang mana.
   static Future<String> emailPemilik(String uid) async {
     try {
-      final dok = await FirebaseFirestore.instance
-          .collection('users')
-          .doc(uid)
-          .get();
+      final dok =
+          await FirebaseFirestore.instance.collection('users').doc(uid).get();
       return dok.data()?['email'] as String? ?? '-';
     } catch (_) {
       return '-';
@@ -64,16 +61,17 @@ class QrService {
     required String noWa,
   }) {
     final ref = id == null ? _koleksi.doc() : _koleksi.doc(id);
-    final data = QrProfil(
-      id: ref.id,
-      ownerId: uid,
-      aktif: true,
-      persetujuan: true,
-      persetujuanPada: DateTime.now(),
-      nama: nama,
-      pesan: pesan,
-      noWa: noWa,
-    ).toMap();
+    final data =
+        QrProfil(
+          id: ref.id,
+          ownerId: uid,
+          aktif: true,
+          persetujuan: true,
+          persetujuanPada: DateTime.now(),
+          nama: nama,
+          pesan: pesan,
+          noWa: noWa,
+        ).toMap();
     return id == null ? ref.set(data) : ref.update(data);
   }
 

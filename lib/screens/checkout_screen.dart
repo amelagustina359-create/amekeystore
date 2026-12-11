@@ -145,38 +145,41 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final bayarSekarang = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        icon: const Icon(Icons.check_circle, color: warnaUtama, size: 48),
-        title: const Text('Pesanan berhasil disimpan'),
-        content: Text(
-          'Nomor pesanan: $_nomor\nStatus: Menunggu\n\n'
-          'Beritahu toko lewat WhatsApp agar pesananmu cepat diproses, '
-          'lalu lanjutkan dengan transfer manual dan unggah bukti.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Nanti'),
+      builder:
+          (context) => AlertDialog(
+            icon: const Icon(Icons.check_circle, color: warnaUtama, size: 48),
+            title: const Text('Pesanan berhasil disimpan'),
+            content: Text(
+              'Nomor pesanan: $_nomor\nStatus: Menunggu\n\n'
+              'Beritahu toko lewat WhatsApp agar pesananmu cepat diproses, '
+              'lalu lanjutkan dengan transfer manual dan unggah bukti.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('Nanti'),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => hubungiTokoViaWa(context, pesanan),
+                icon: const Icon(Icons.chat_outlined),
+                label: const Text('Kirim via WhatsApp'),
+              ),
+              FilledButton(
+                style: FilledButton.styleFrom(minimumSize: const Size(120, 44)),
+                onPressed: () => Navigator.pop(context, true),
+                child: const Text('Bayar sekarang'),
+              ),
+            ],
           ),
-          OutlinedButton.icon(
-            onPressed: () => hubungiTokoViaWa(context, pesanan),
-            icon: const Icon(Icons.chat_outlined),
-            label: const Text('Kirim via WhatsApp'),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(minimumSize: const Size(120, 44)),
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Bayar sekarang'),
-          ),
-        ],
-      ),
     );
     navigator.popUntil((rute) => rute.isFirst);
     navigator.push(
       MaterialPageRoute<void>(
-        builder: (_) => bayarSekarang == true
-            ? PembayaranScreen(pesananId: pesanan.id)
-            : const RiwayatScreen(),
+        builder:
+            (_) =>
+                bayarSekarang == true
+                    ? PembayaranScreen(pesananId: pesanan.id)
+                    : const RiwayatScreen(),
       ),
     );
   }
@@ -296,9 +299,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   maxLines: 4,
                   decoration: InputDecoration(
                     labelText: 'Catatan custom / permintaan khusus (opsional)',
-                    hintText: keranjang.adaCustom
-                        ? 'Nama atau inisial, gambar, atau pesan yang diinginkan'
-                        : null,
+                    hintText:
+                        keranjang.adaCustom
+                            ? 'Nama atau inisial, gambar, atau pesan yang diinginkan'
+                            : null,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -327,13 +331,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 const SizedBox(height: 20),
                 FilledButton(
                   onPressed: _menyimpan ? null : _kirim,
-                  child: _menyimpan
-                      ? const SizedBox(
-                          width: 22,
-                          height: 22,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Text('Kirim Pesanan'),
+                  child:
+                      _menyimpan
+                          ? const SizedBox(
+                            width: 22,
+                            height: 22,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                          : const Text('Kirim Pesanan'),
                 ),
               ],
             ),

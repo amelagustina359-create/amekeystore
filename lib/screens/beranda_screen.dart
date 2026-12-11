@@ -49,22 +49,23 @@ class _BerandaScreenState extends State<BerandaScreen> {
     final keranjang = context.read<KeranjangProvider>();
     final yakin = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Keluar dari akun?'),
-        content: const Text(
-          'Keranjang yang belum di-checkout akan dikosongkan.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Batal'),
+      builder:
+          (context) => AlertDialog(
+            title: const Text('Keluar dari akun?'),
+            content: const Text(
+              'Keranjang yang belum di-checkout akan dikosongkan.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('Batal'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: const Text('Keluar'),
+              ),
+            ],
           ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Keluar'),
-          ),
-        ],
-      ),
     );
     if (yakin == true) {
       keranjang.kosongkan();
@@ -111,16 +112,17 @@ class _BerandaScreenState extends State<BerandaScreen> {
             decoration: InputDecoration(
               hintText: 'Cari produk AmeKey...',
               prefixIcon: const Icon(Icons.search),
-              suffixIcon: _kata.isEmpty
-                  ? null
-                  : IconButton(
-                      tooltip: 'Hapus pencarian',
-                      icon: const Icon(Icons.close),
-                      onPressed: () {
-                        _cari.clear();
-                        setState(() => _kata = '');
-                      },
-                    ),
+              suffixIcon:
+                  _kata.isEmpty
+                      ? null
+                      : IconButton(
+                        tooltip: 'Hapus pencarian',
+                        icon: const Icon(Icons.close),
+                        onPressed: () {
+                          _cari.clear();
+                          setState(() => _kata = '');
+                        },
+                      ),
             ),
           ),
           const SizedBox(height: 12),
@@ -208,15 +210,16 @@ class _BerandaScreenState extends State<BerandaScreen> {
             onPressed: () => _buka(const RiwayatScreen()),
           ),
           Consumer<KeranjangProvider>(
-            builder: (context, keranjang, _) => IconButton(
-              tooltip: 'Keranjang',
-              icon: Badge(
-                label: Text('${keranjang.jumlahItem}'),
-                isLabelVisible: keranjang.jumlahItem > 0,
-                child: const Icon(Icons.shopping_cart_outlined),
-              ),
-              onPressed: () => _buka(const KeranjangScreen()),
-            ),
+            builder:
+                (context, keranjang, _) => IconButton(
+                  tooltip: 'Keranjang',
+                  icon: Badge(
+                    label: Text('${keranjang.jumlahItem}'),
+                    isLabelVisible: keranjang.jumlahItem > 0,
+                    child: const Icon(Icons.shopping_cart_outlined),
+                  ),
+                  onPressed: () => _buka(const KeranjangScreen()),
+                ),
           ),
           IconButton(
             tooltip: 'Keluar',
@@ -268,8 +271,8 @@ class _BerandaScreenState extends State<BerandaScreen> {
                           mainAxisExtent: 310,
                         ),
                     itemCount: daftar.length,
-                    itemBuilder: (context, i) =>
-                        _KartuProduk(produk: daftar[i]),
+                    itemBuilder:
+                        (context, i) => _KartuProduk(produk: daftar[i]),
                   ),
                 ),
               );

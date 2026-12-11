@@ -49,9 +49,10 @@ class ProdukService {
   static Future<int> imporDariKatalogGithub() async {
     final teks = await rootBundle.loadString(berkasKatalogAwal);
     final data = jsonDecode(teks) as Map<String, dynamic>;
-    final daftar = (data['produk'] as List<dynamic>)
-        .map((e) => Produk.fromJson(e as Map<String, dynamic>))
-        .toList();
+    final daftar =
+        (data['produk'] as List<dynamic>)
+            .map((e) => Produk.fromJson(e as Map<String, dynamic>))
+            .toList();
     final batch = FirebaseFirestore.instance.batch();
     for (final produk in daftar) {
       batch.set(_koleksi.doc(produk.id), produk.toJson());

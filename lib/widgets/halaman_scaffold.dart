@@ -28,16 +28,17 @@ class HalamanScaffold extends StatelessWidget {
           child: body,
         ),
       ),
-      bottomNavigationBar: bawah == null
-          ? null
-          : Align(
-              alignment: Alignment.topCenter,
-              heightFactor: 1,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: lebarMaks),
-                child: bawah,
+      bottomNavigationBar:
+          bawah == null
+              ? null
+              : Align(
+                alignment: Alignment.topCenter,
+                heightFactor: 1,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: lebarMaks),
+                  child: bawah,
+                ),
               ),
-            ),
     );
   }
 }

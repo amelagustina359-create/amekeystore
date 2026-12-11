@@ -9,9 +9,10 @@ import 'toko_config.dart' show tautanWaTokoCadangan;
 
 /// Membuka WhatsApp. Mengembalikan false bila gagal dibuka.
 Future<bool> _bukaWa(String nomor, String teks) async {
-  final uri = nomor.isEmpty
-      ? Uri.parse(tautanWaTokoCadangan)
-      : Uri.parse('https://wa.me/$nomor?text=${Uri.encodeComponent(teks)}');
+  final uri =
+      nomor.isEmpty
+          ? Uri.parse(tautanWaTokoCadangan)
+          : Uri.parse('https://wa.me/$nomor?text=${Uri.encodeComponent(teks)}');
   try {
     return await launchUrl(uri, mode: LaunchMode.externalApplication);
   } catch (_) {

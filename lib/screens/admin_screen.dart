@@ -68,13 +68,14 @@ class _AdminScreenState extends State<AdminScreen> {
     if (!mounted) return;
 
     setState(() {
-      _perluTindakan = daftar
-          .where(
-            (p) =>
-                p.status == 'Menunggu' ||
-                p.statusBayar == 'Menunggu Verifikasi',
-          )
-          .length;
+      _perluTindakan =
+          daftar
+              .where(
+                (p) =>
+                    p.status == 'Menunggu' ||
+                    p.statusBayar == 'Menunggu Verifikasi',
+              )
+              .length;
     });
 
     final pesan = <String>[];
@@ -176,9 +177,8 @@ class _TabPesanan extends StatelessWidget {
         if (daftar.isEmpty) {
           return const Center(child: Text('Belum ada pesanan masuk'));
         }
-        final menunggu = daftar
-            .where((e) => e.statusBayar == 'Menunggu Verifikasi')
-            .length;
+        final menunggu =
+            daftar.where((e) => e.statusBayar == 'Menunggu Verifikasi').length;
         return ListView.builder(
           padding: const EdgeInsets.all(16),
           itemCount: daftar.length + 1,
@@ -221,20 +221,21 @@ class _TabProduk extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     final yakin = await showDialog<bool>(
       context: context,
-      builder: (dialog) => AlertDialog(
-        title: const Text('Hapus produk?'),
-        content: Text('"${produk.nama}" akan dihapus dari katalog.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialog, false),
-            child: const Text('Batal'),
+      builder:
+          (dialog) => AlertDialog(
+            title: const Text('Hapus produk?'),
+            content: Text('"${produk.nama}" akan dihapus dari katalog.'),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialog, false),
+                child: const Text('Batal'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(dialog, true),
+                child: const Text('Hapus'),
+              ),
+            ],
           ),
-          TextButton(
-            onPressed: () => Navigator.pop(dialog, true),
-            child: const Text('Hapus'),
-          ),
-        ],
-      ),
     );
     if (yakin != true) return;
     try {
@@ -251,23 +252,24 @@ class _TabProduk extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     final yakin = await showDialog<bool>(
       context: context,
-      builder: (dialog) => AlertDialog(
-        title: const Text('Impor katalog awal?'),
-        content: const Text(
-          'Produk katalog awal (Tahap 1) disalin ke Firestore. '
-          'Produk dengan ID yang sama akan ditimpa.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialog, false),
-            child: const Text('Batal'),
+      builder:
+          (dialog) => AlertDialog(
+            title: const Text('Impor katalog awal?'),
+            content: const Text(
+              'Produk katalog awal (Tahap 1) disalin ke Firestore. '
+              'Produk dengan ID yang sama akan ditimpa.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialog, false),
+                child: const Text('Batal'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(dialog, true),
+                child: const Text('Impor'),
+              ),
+            ],
           ),
-          TextButton(
-            onPressed: () => Navigator.pop(dialog, true),
-            child: const Text('Impor'),
-          ),
-        ],
-      ),
     );
     if (yakin != true) return;
     try {
