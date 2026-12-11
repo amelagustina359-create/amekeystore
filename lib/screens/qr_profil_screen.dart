@@ -21,25 +21,24 @@ class QrProfilScreen extends StatelessWidget {
     final uid = FirebaseAuth.instance.currentUser?.uid;
     return HalamanScaffold(
       appBar: AppBar(title: const Text('QR Profil Saya')),
-      body:
-          uid == null
-              ? const Center(child: Text('Silakan masuk terlebih dahulu'))
-              : StreamBuilder<QrProfil?>(
-                stream: QrService.profilSaya(uid),
-                builder: (context, snapshot) {
-                  if (snapshot.hasError) {
-                    return const Center(
-                      child: Text('QR Profil gagal dimuat. Coba lagi nanti.'),
-                    );
-                  }
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const Center(
-                      child: CircularProgressIndicator(color: warnaUtama),
-                    );
-                  }
-                  return _FormQr(uid: uid, profil: snapshot.data);
-                },
-              ),
+      body: uid == null
+          ? const Center(child: Text('Silakan masuk terlebih dahulu'))
+          : StreamBuilder<QrProfil?>(
+              stream: QrService.profilSaya(uid),
+              builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return const Center(
+                    child: Text('QR Profil gagal dimuat. Coba lagi nanti.'),
+                  );
+                }
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(
+                    child: CircularProgressIndicator(color: warnaUtama),
+                  );
+                }
+                return _FormQr(uid: uid, profil: snapshot.data);
+              },
+            ),
     );
   }
 }
@@ -95,8 +94,9 @@ class _FormQrState extends State<_FormQr> {
     FocusScope.of(context).unfocus();
     final formValid = _form.currentState!.validate();
     setState(() {
-      _errorSetuju =
-          _setuju ? null : 'Centang persetujuan agar QR dapat diaktifkan';
+      _errorSetuju = _setuju
+          ? null
+          : 'Centang persetujuan agar QR dapat diaktifkan';
       _error = null;
     });
     if (!formValid || !_setuju) return;
@@ -111,9 +111,8 @@ class _FormQrState extends State<_FormQr> {
         noWa: _wa.text.trim(),
       );
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('QR Profil aktif')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('QR Profil aktif')));
       }
     } catch (_) {
       if (mounted) {
@@ -129,24 +128,23 @@ class _FormQrState extends State<_FormQr> {
     if (id == null) return;
     final yakin = await showDialog<bool>(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            title: const Text('Nonaktifkan QR?'),
-            content: const Text(
-              'Persetujuanmu dicabut. Penemu tidak akan melihat data apa pun '
-              'dan data pada QR ini dihapus.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context, false),
-                child: const Text('Batal'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.pop(context, true),
-                child: const Text('Nonaktifkan'),
-              ),
-            ],
+      builder: (context) => AlertDialog(
+        title: const Text('Nonaktifkan QR?'),
+        content: const Text(
+          'Persetujuanmu dicabut. Penemu tidak akan melihat data apa pun '
+          'dan data pada QR ini dihapus.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Batal'),
           ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Nonaktifkan'),
+          ),
+        ],
+      ),
     );
     if (yakin != true) return;
     try {
@@ -286,9 +284,9 @@ class _FormQrState extends State<_FormQr> {
                   });
                 },
                 title: const Text(
-                  'Saya menyetujui data di atas ditampilkan kepada siapa pun '
-                  'yang memindai QR AmeKey saya. Saya dapat mencabut '
-                  'persetujuan ini kapan saja.',
+                  'Saya menyetujui data di atas ditampilkan kepada siapa pun yang '
+                  'memindai QR AmeKey saya, dan dilihat oleh toko untuk '
+                  'mencetak QR. Saya dapat mencabut persetujuan ini kapan saja.',
                   style: TextStyle(fontSize: 13),
                 ),
               ),
@@ -302,16 +300,13 @@ class _FormQrState extends State<_FormQr> {
               const SizedBox(height: 16),
               FilledButton(
                 onPressed: _menyimpan ? null : _simpan,
-                child:
-                    _menyimpan
-                        ? const SizedBox(
-                          width: 22,
-                          height: 22,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                        : Text(
-                          _aktif ? 'Perbarui QR' : 'Simpan dan Aktifkan QR',
-                        ),
+                child: _menyimpan
+                    ? const SizedBox(
+                        width: 22,
+                        height: 22,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(_aktif ? 'Perbarui QR' : 'Simpan dan Aktifkan QR'),
               ),
               if (_aktif) ...[
                 const SizedBox(height: 8),

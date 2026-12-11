@@ -1,7 +1,10 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
+import 'package:provider/provider.dart';
+
 import 'firebase_options.dart';
+import 'providers/keranjang_provider.dart';
 import 'screens/auth_gate.dart';
 import 'screens/firebase_belum_siap_screen.dart';
 import 'utils/app_theme.dart';
@@ -27,11 +30,14 @@ class AmekeyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'AmeKey Store',
-      debugShowCheckedModeBanner: false,
-      theme: buatTema(),
-      home: home,
+    return ChangeNotifierProvider(
+      create: (_) => KeranjangProvider(),
+      child: MaterialApp(
+        title: 'AmeKey Store',
+        debugShowCheckedModeBanner: false,
+        theme: buatTema(),
+        home: home,
+      ),
     );
   }
 }

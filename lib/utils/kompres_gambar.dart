@@ -13,9 +13,8 @@ Uint8List kompresBukti(
   if (gambar == null) {
     throw const FormatException('Foto tidak dapat dibaca');
   }
-  final hasil =
-      gambar.width > lebarMaks
-          ? img.copyResize(gambar, width: lebarMaks)
-          : gambar;
+  final hasil = gambar.width > lebarMaks
+      ? img.copyResize(gambar, width: lebarMaks)
+      : gambar;
   return Uint8List.fromList(img.encodeJpg(hasil, quality: kualitas));
 }

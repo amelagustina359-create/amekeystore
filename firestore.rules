@@ -61,7 +61,8 @@ service cloud.firestore {
     // dan mencabut. QR hanya dapat diaktifkan bila persetujuan = true.
     match /qr_profiles/{qrId} {
       allow get: if true;
-      allow list: if login() && resource.data.ownerId == request.auth.uid;
+      allow list: if login()
+        && (resource.data.ownerId == request.auth.uid || admin());
 
       allow create: if login()
         && request.resource.data.ownerId == request.auth.uid

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../models/pesanan.dart';
@@ -9,18 +11,101 @@ import '../utils/app_theme.dart';
 import '../widgets/gambar_produk.dart';
 import '../widgets/halaman_scaffold.dart';
 import '../widgets/pesanan_card.dart';
+import '../widgets/tab_qr_admin.dart';
 import 'pengaturan_toko_screen.dart';
 import 'produk_form_screen.dart';
 
 /// Halaman admin: pesanan (status dan verifikasi pembayaran), produk
-/// (tambah, ubah, hapus), dan pengaturan toko. Hanya untuk peran `admin`.
-class AdminScreen extends StatelessWidget {
+/// (tambah, ubah, hapus), QR pembeli, dan pengaturan toko. Hanya untuk peran
+/// `admin`. Selama halaman ini terbuka, admin diberi tahu bila ada pesanan atau
+/// bukti transfer baru.
+class AdminScreen extends StatefulWidget {
   const AdminScreen({super.key});
+
+  @override
+  State<AdminScreen> createState() => _AdminScreenState();
+}
+
+class _AdminScreenState extends State<AdminScreen> {
+  StreamSubscription<List<Pesanan>>? _langganan;
+  final Map<String, String> _bayarSebelumnya = {};
+  bool _pertama = true;
+  int _perluTindakan = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _langganan = PesananService.semua().listen(
+      _olahData,
+      onError: (Object _) {},
+    );
+  }
+
+  @override
+  void dispose() {
+    _langganan?.cancel();
+    super.dispose();
+  }
+
+  void _olahData(List<Pesanan> daftar) {
+    final baru = <Pesanan>[];
+    final bukti = <Pesanan>[];
+    if (!_pertama) {
+      for (final p in daftar) {
+        final lama = _bayarSebelumnya[p.id];
+        if (lama == null) {
+          baru.add(p);
+        } else if (lama != 'Menunggu Verifikasi' &&
+            p.statusBayar == 'Menunggu Verifikasi') {
+          bukti.add(p);
+        }
+      }
+    }
+    _bayarSebelumnya
+      ..clear()
+      ..addEntries(daftar.map((p) => MapEntry(p.id, p.statusBayar)));
+    _pertama = false;
+    if (!mounted) return;
+
+    setState(() {
+      _perluTindakan = daftar
+          .where(
+            (p) =>
+                p.status == 'Menunggu' ||
+                p.statusBayar == 'Menunggu Verifikasi',
+          )
+          .length;
+    });
+
+    final pesan = <String>[];
+    if (baru.length == 1) {
+      pesan.add(
+        'Pesanan baru ${baru.first.nomorPesanan} dari ${baru.first.namaPenerima}',
+      );
+    } else if (baru.length > 1) {
+      pesan.add('${baru.length} pesanan baru masuk');
+    }
+    if (bukti.length == 1) {
+      pesan.add('Bukti transfer baru untuk ${bukti.first.nomorPesanan}');
+    } else if (bukti.length > 1) {
+      pesan.add('${bukti.length} bukti transfer baru');
+    }
+    if (pesan.isEmpty) return;
+
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(pesan.join('\n')),
+        duration: const Duration(seconds: 8),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: HalamanScaffold(
         lebarMaks: 900,
         appBar: AppBar(
@@ -44,11 +129,28 @@ class AdminScreen extends StatelessWidget {
               onPressed: AuthService.keluar,
             ),
           ],
-          bottom: const TabBar(
-            tabs: [Tab(text: 'Pesanan'), Tab(text: 'Produk')],
+          bottom: TabBar(
+            tabs: [
+              Tab(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text('Pesanan'),
+                    if (_perluTindakan > 0) ...[
+                      const SizedBox(width: 6),
+                      Badge(label: Text('$_perluTindakan')),
+                    ],
+                  ],
+                ),
+              ),
+              const Tab(text: 'Produk'),
+              const Tab(text: 'QR'),
+            ],
           ),
         ),
-        body: const TabBarView(children: [_TabPesanan(), _TabProduk()]),
+        body: const TabBarView(
+          children: [_TabPesanan(), _TabProduk(), TabQrAdmin()],
+        ),
       ),
     );
   }
@@ -74,8 +176,9 @@ class _TabPesanan extends StatelessWidget {
         if (daftar.isEmpty) {
           return const Center(child: Text('Belum ada pesanan masuk'));
         }
-        final menunggu =
-            daftar.where((e) => e.statusBayar == 'Menunggu Verifikasi').length;
+        final menunggu = daftar
+            .where((e) => e.statusBayar == 'Menunggu Verifikasi')
+            .length;
         return ListView.builder(
           padding: const EdgeInsets.all(16),
           itemCount: daftar.length + 1,
@@ -118,21 +221,20 @@ class _TabProduk extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     final yakin = await showDialog<bool>(
       context: context,
-      builder:
-          (dialog) => AlertDialog(
-            title: const Text('Hapus produk?'),
-            content: Text('"${produk.nama}" akan dihapus dari katalog.'),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(dialog, false),
-                child: const Text('Batal'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.pop(dialog, true),
-                child: const Text('Hapus'),
-              ),
-            ],
+      builder: (dialog) => AlertDialog(
+        title: const Text('Hapus produk?'),
+        content: Text('"${produk.nama}" akan dihapus dari katalog.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: const Text('Batal'),
           ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
     );
     if (yakin != true) return;
     try {
@@ -149,24 +251,23 @@ class _TabProduk extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     final yakin = await showDialog<bool>(
       context: context,
-      builder:
-          (dialog) => AlertDialog(
-            title: const Text('Impor katalog awal?'),
-            content: const Text(
-              'Produk katalog awal (Tahap 1) disalin ke Firestore. '
-              'Produk dengan ID yang sama akan ditimpa.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(dialog, false),
-                child: const Text('Batal'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.pop(dialog, true),
-                child: const Text('Impor'),
-              ),
-            ],
+      builder: (dialog) => AlertDialog(
+        title: const Text('Impor katalog awal?'),
+        content: const Text(
+          'Produk katalog awal (Tahap 1) disalin ke Firestore. '
+          'Produk dengan ID yang sama akan ditimpa.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: const Text('Batal'),
           ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: const Text('Impor'),
+          ),
+        ],
+      ),
     );
     if (yakin != true) return;
     try {

@@ -235,11 +235,9 @@ class _ProdukFormScreenState extends State<ProdukFormScreen> {
                     labelText: 'Pilihan warna',
                     helperText: 'Pisahkan dengan koma, contoh: Pink, Biru',
                   ),
-                  validator:
-                      (nilai) =>
-                          pisahDaftar(nilai ?? '').isEmpty
-                              ? 'Isi minimal satu warna'
-                              : null,
+                  validator: (nilai) => pisahDaftar(nilai ?? '').isEmpty
+                      ? 'Isi minimal satu warna'
+                      : null,
                 ),
                 if (custom) ...[
                   const SizedBox(height: 12),
@@ -261,17 +259,16 @@ class _ProdukFormScreenState extends State<ProdukFormScreen> {
                 const SizedBox(height: 20),
                 FilledButton(
                   onPressed: _menyimpan ? null : _simpan,
-                  child:
-                      _menyimpan
-                          ? const SizedBox(
-                            width: 22,
-                            height: 22,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: warnaLatar,
-                            ),
-                          )
-                          : Text(_edit ? 'Simpan Perubahan' : 'Tambah Produk'),
+                  child: _menyimpan
+                      ? const SizedBox(
+                          width: 22,
+                          height: 22,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: warnaLatar,
+                          ),
+                        )
+                      : Text(_edit ? 'Simpan Perubahan' : 'Tambah Produk'),
                 ),
               ],
             ),

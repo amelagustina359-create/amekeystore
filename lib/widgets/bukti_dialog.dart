@@ -24,40 +24,39 @@ Future<void> tampilkanBukti(BuildContext context, Pesanan pesanan) {
 
   return showDialog<void>(
     context: context,
-    builder:
-        (dialog) => AlertDialog(
-          title: Text('Bukti ${pesanan.nomorPesanan}'),
-          content: FutureBuilder<Uint8List?>(
-            future: PembayaranService.ambilBukti(pesanan.id),
-            builder: (context, snapshot) {
-              if (snapshot.connectionState != ConnectionState.done) {
-                return const SizedBox(
-                  height: 80,
-                  child: Center(child: CircularProgressIndicator()),
-                );
-              }
-              final bytes = snapshot.data;
-              if (snapshot.hasError || bytes == null) {
-                return const Text('Bukti belum diunggah atau gagal dimuat.');
-              }
-              return SingleChildScrollView(child: Image.memory(bytes));
-            },
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialog),
-              child: const Text('Tutup'),
-            ),
-            TextButton(
-              onPressed: () => ubah(dialog, 'Ditolak'),
-              child: const Text('Tolak'),
-            ),
-            FilledButton(
-              style: FilledButton.styleFrom(minimumSize: const Size(100, 44)),
-              onPressed: () => ubah(dialog, 'Terverifikasi'),
-              child: const Text('Verifikasi'),
-            ),
-          ],
+    builder: (dialog) => AlertDialog(
+      title: Text('Bukti ${pesanan.nomorPesanan}'),
+      content: FutureBuilder<Uint8List?>(
+        future: PembayaranService.ambilBukti(pesanan.id),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const SizedBox(
+              height: 80,
+              child: Center(child: CircularProgressIndicator()),
+            );
+          }
+          final bytes = snapshot.data;
+          if (snapshot.hasError || bytes == null) {
+            return const Text('Bukti belum diunggah atau gagal dimuat.');
+          }
+          return SingleChildScrollView(child: Image.memory(bytes));
+        },
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(dialog),
+          child: const Text('Tutup'),
         ),
+        TextButton(
+          onPressed: () => ubah(dialog, 'Ditolak'),
+          child: const Text('Tolak'),
+        ),
+        FilledButton(
+          style: FilledButton.styleFrom(minimumSize: const Size(100, 44)),
+          onPressed: () => ubah(dialog, 'Terverifikasi'),
+          child: const Text('Verifikasi'),
+        ),
+      ],
+    ),
   );
 }

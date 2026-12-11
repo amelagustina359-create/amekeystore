@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../models/keranjang_item.dart';
 import '../providers/keranjang_provider.dart';
@@ -16,9 +17,8 @@ class KeranjangScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return HalamanScaffold(
       appBar: AppBar(title: const Text('Keranjang')),
-      body: ListenableBuilder(
-        listenable: keranjang,
-        builder: (context, _) {
+      body: Consumer<KeranjangProvider>(
+        builder: (context, keranjang, _) {
           if (keranjang.kosong) {
             return const Center(child: Text('Keranjang masih kosong'));
           }
@@ -29,8 +29,8 @@ class KeranjangScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(16),
                   itemCount: keranjang.items.length,
                   separatorBuilder: (context, i) => const SizedBox(height: 12),
-                  itemBuilder:
-                      (context, i) => _BarisKeranjang(item: keranjang.items[i]),
+                  itemBuilder: (context, i) =>
+                      _BarisKeranjang(item: keranjang.items[i]),
                 ),
               ),
               SafeArea(
@@ -84,6 +84,7 @@ class _BarisKeranjang extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final keranjang = context.read<KeranjangProvider>();
     final detail = [
       item.warna,
       if (item.bentuk != null) item.bentuk!,
@@ -133,15 +134,15 @@ class _BarisKeranjang extends StatelessWidget {
                 children: [
                   IconButton(
                     visualDensity: VisualDensity.compact,
-                    onPressed:
-                        () => keranjang.ubahJumlah(item, item.jumlah - 1),
+                    onPressed: () =>
+                        keranjang.ubahJumlah(item, item.jumlah - 1),
                     icon: const Icon(Icons.remove_circle_outline),
                   ),
                   Text('${item.jumlah}'),
                   IconButton(
                     visualDensity: VisualDensity.compact,
-                    onPressed:
-                        () => keranjang.ubahJumlah(item, item.jumlah + 1),
+                    onPressed: () =>
+                        keranjang.ubahJumlah(item, item.jumlah + 1),
                     icon: const Icon(Icons.add_circle_outline),
                   ),
                 ],

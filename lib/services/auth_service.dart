@@ -1,8 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-import '../providers/keranjang_provider.dart';
-
 /// Login, daftar, logout, dan pembacaan peran (pembeli/admin).
 class AuthService {
   AuthService._();
@@ -50,7 +48,6 @@ class AuthService {
   }
 
   static Future<void> keluar() async {
-    keranjang.kosongkan();
     await _auth.signOut();
   }
 

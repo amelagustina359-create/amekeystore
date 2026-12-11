@@ -7,6 +7,7 @@ import '../screens/pembayaran_screen.dart';
 import '../utils/format.dart';
 import '../utils/whatsapp.dart';
 import 'bukti_dialog.dart';
+import 'qr_pesanan.dart';
 
 /// Kartu satu transaksi. Bila [admin] true, tersedia menu ubah status.
 class PesananCard extends StatelessWidget {
@@ -92,6 +93,11 @@ class PesananCard extends StatelessWidget {
           ],
           const SizedBox(height: 8),
           Text('Pembayaran: ${p.metodeBayar} (${p.statusBayar})'),
+          const SizedBox(height: 8),
+          if (admin)
+            QrAdminPesanan(pesanan: p)
+          else
+            QrPembeliPesanan(pesanan: p),
           const SizedBox(height: 12),
           if (!admin) ...[
             if ((p.statusBayar == 'Belum Bayar' ||
@@ -138,11 +144,10 @@ class PesananCard extends StatelessWidget {
             ),
             PopupMenuButton<String>(
               onSelected: (status) => _ubahStatus(context, status),
-              itemBuilder:
-                  (context) => [
-                    for (final s in daftarStatus)
-                      PopupMenuItem<String>(value: s, child: Text(s)),
-                  ],
+              itemBuilder: (context) => [
+                for (final s in daftarStatus)
+                  PopupMenuItem<String>(value: s, child: Text(s)),
+              ],
               child: Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 14,

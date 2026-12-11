@@ -142,11 +142,8 @@ class _PembayaranScreenState extends State<PembayaranScreen> {
                             ),
                             Text('a.n. ${toko.atasNama}'),
                             TextButton.icon(
-                              onPressed:
-                                  () => _salin(
-                                    toko.nomorRekening,
-                                    'Nomor rekening',
-                                  ),
+                              onPressed: () =>
+                                  _salin(toko.nomorRekening, 'Nomor rekening'),
                               icon: const Icon(Icons.copy, size: 18),
                               label: const Text('Salin nomor rekening'),
                             ),
@@ -222,16 +219,15 @@ class _PembayaranScreenState extends State<PembayaranScreen> {
                       const SizedBox(height: 12),
                       FilledButton(
                         onPressed: _mengirim ? null : () => _kirim(p),
-                        child:
-                            _mengirim
-                                ? const SizedBox(
-                                  width: 22,
-                                  height: 22,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                                : const Text('Kirim Bukti Pembayaran'),
+                        child: _mengirim
+                            ? const SizedBox(
+                                width: 22,
+                                height: 22,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Text('Kirim Bukti Pembayaran'),
                       ),
                     ],
                     const SizedBox(height: 12),

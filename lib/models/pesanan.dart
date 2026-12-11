@@ -100,10 +100,9 @@ class Pesanan {
   });
 
   factory Pesanan.fromMap(String id, Map<String, dynamic> map) {
-    final daftarItem =
-        (map['items'] as List<dynamic>? ?? <dynamic>[])
-            .map((e) => ItemPesanan.fromMap(e as Map<String, dynamic>))
-            .toList();
+    final daftarItem = (map['items'] as List<dynamic>? ?? <dynamic>[])
+        .map((e) => ItemPesanan.fromMap(e as Map<String, dynamic>))
+        .toList();
     return Pesanan(
       id: id,
       nomorPesanan: map['nomorPesanan'] as String? ?? id,

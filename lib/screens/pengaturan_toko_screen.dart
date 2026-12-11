@@ -127,11 +127,9 @@ class _FormTokoState extends State<_FormToko> {
                 decoration: const InputDecoration(
                   labelText: 'Nama bank atau e-wallet',
                 ),
-                validator:
-                    (nilai) =>
-                        (nilai ?? '').trim().isEmpty
-                            ? 'Nama bank wajib diisi'
-                            : null,
+                validator: (nilai) => (nilai ?? '').trim().isEmpty
+                    ? 'Nama bank wajib diisi'
+                    : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
@@ -175,17 +173,16 @@ class _FormTokoState extends State<_FormToko> {
               const SizedBox(height: 20),
               FilledButton(
                 onPressed: _menyimpan ? null : _simpan,
-                child:
-                    _menyimpan
-                        ? const SizedBox(
-                          width: 22,
-                          height: 22,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: warnaLatar,
-                          ),
-                        )
-                        : const Text('Simpan'),
+                child: _menyimpan
+                    ? const SizedBox(
+                        width: 22,
+                        height: 22,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: warnaLatar,
+                        ),
+                      )
+                    : const Text('Simpan'),
               ),
             ],
           ),

@@ -9,10 +9,9 @@ import 'toko_config.dart' show tautanWaTokoCadangan;
 
 /// Membuka WhatsApp. Mengembalikan false bila gagal dibuka.
 Future<bool> _bukaWa(String nomor, String teks) async {
-  final uri =
-      nomor.isEmpty
-          ? Uri.parse(tautanWaTokoCadangan)
-          : Uri.parse('https://wa.me/$nomor?text=${Uri.encodeComponent(teks)}');
+  final uri = nomor.isEmpty
+      ? Uri.parse(tautanWaTokoCadangan)
+      : Uri.parse('https://wa.me/$nomor?text=${Uri.encodeComponent(teks)}');
   try {
     return await launchUrl(uri, mode: LaunchMode.externalApplication);
   } catch (_) {
@@ -49,6 +48,21 @@ Future<void> hubungiPembeliViaWa(BuildContext context, Pesanan pesanan) async {
   final teks =
       'Halo ${pesanan.namaPenerima}, ini AmeKey Store. '
       'Mengenai pesanan ${pesanan.nomorPesanan}.';
+  final berhasil = await _bukaWa(normalisasiNomor(pesanan.noHp), teks);
+  if (!berhasil) {
+    messenger.showSnackBar(
+      const SnackBar(content: Text('WhatsApp tidak dapat dibuka')),
+    );
+  }
+}
+
+/// Admin meminta pembeli mengisi QR Profil agar QR bisa dicetak.
+Future<void> mintaQrViaWa(BuildContext context, Pesanan pesanan) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final teks =
+      'Halo ${pesanan.namaPenerima}, ini AmeKey Store. Untuk pesanan '
+      '${pesanan.nomorPesanan}, mohon isi QR Profil di aplikasi (menu QR '
+      'Profil) agar QR gantungan kuncimu bisa kami cetak. Terima kasih.';
   final berhasil = await _bukaWa(normalisasiNomor(pesanan.noHp), teks);
   if (!berhasil) {
     messenger.showSnackBar(

@@ -16,34 +16,32 @@ class RiwayatScreen extends StatelessWidget {
     final uid = FirebaseAuth.instance.currentUser?.uid;
     return HalamanScaffold(
       appBar: AppBar(title: const Text('Riwayat Transaksi')),
-      body:
-          uid == null
-              ? const Center(child: Text('Silakan masuk terlebih dahulu'))
-              : StreamBuilder<List<Pesanan>>(
-                stream: PesananService.riwayatSaya(uid),
-                builder: (context, snapshot) {
-                  if (snapshot.hasError) {
-                    return const Center(
-                      child: Text('Riwayat gagal dimuat. Coba lagi nanti.'),
-                    );
-                  }
-                  if (!snapshot.hasData) {
-                    return const Center(
-                      child: CircularProgressIndicator(color: warnaUtama),
-                    );
-                  }
-                  final daftar = snapshot.data!;
-                  if (daftar.isEmpty) {
-                    return const Center(child: Text('Belum ada transaksi'));
-                  }
-                  return ListView.builder(
-                    padding: const EdgeInsets.all(16),
-                    itemCount: daftar.length,
-                    itemBuilder:
-                        (context, i) => PesananCard(pesanan: daftar[i]),
+      body: uid == null
+          ? const Center(child: Text('Silakan masuk terlebih dahulu'))
+          : StreamBuilder<List<Pesanan>>(
+              stream: PesananService.riwayatSaya(uid),
+              builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return const Center(
+                    child: Text('Riwayat gagal dimuat. Coba lagi nanti.'),
                   );
-                },
-              ),
+                }
+                if (!snapshot.hasData) {
+                  return const Center(
+                    child: CircularProgressIndicator(color: warnaUtama),
+                  );
+                }
+                final daftar = snapshot.data!;
+                if (daftar.isEmpty) {
+                  return const Center(child: Text('Belum ada transaksi'));
+                }
+                return ListView.builder(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: daftar.length,
+                  itemBuilder: (context, i) => PesananCard(pesanan: daftar[i]),
+                );
+              },
+            ),
     );
   }
 }

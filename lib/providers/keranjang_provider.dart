@@ -42,6 +42,3 @@ class KeranjangProvider extends ChangeNotifier {
     notifyListeners();
   }
 }
-
-/// Satu keranjang untuk seluruh aplikasi.
-final KeranjangProvider keranjang = KeranjangProvider();
