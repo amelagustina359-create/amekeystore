@@ -14,8 +14,7 @@ import 'keranjang_screen.dart';
 import 'qr_profil_screen.dart';
 import 'riwayat_screen.dart';
 
-/// Beranda pembeli: katalog produk AmeKey (Standar dan Custom) dari Firestore,
-/// dengan pencarian, filter kategori, dan tombol cepat ke keranjang.
+/// Beranda pembeli: katalog produk AmeKey.
 class BerandaScreen extends StatefulWidget {
   const BerandaScreen({super.key});
 
@@ -46,14 +45,14 @@ class _BerandaScreenState extends State<BerandaScreen> {
   }
 
   Future<void> _konfirmasiKeluar() async {
-    final keranjang = context.read<KeranjangProvider>();
     final yakin = await showDialog<bool>(
       context: context,
       builder:
           (context) => AlertDialog(
             title: const Text('Keluar dari akun?'),
             content: const Text(
-              'Keranjang yang belum di-checkout akan dikosongkan.',
+              'Keranjang belanjamu akan tetap tersimpan '
+              'dan bisa dibuka kembali saat login.',
             ),
             actions: [
               TextButton(
@@ -67,42 +66,40 @@ class _BerandaScreenState extends State<BerandaScreen> {
             ],
           ),
     );
+
     if (yakin == true) {
-      keranjang.kosongkan();
       await AuthService.keluar();
     }
   }
 
   List<Produk> _saring(List<Produk> semua) {
     final kata = _kata.trim().toLowerCase();
+
     return semua.where((p) {
       final cocokKategori = _filter == 'Semua' || p.kategori == _filter;
+
       final cocokKata =
           kata.isEmpty ||
           p.nama.toLowerCase().contains(kata) ||
           p.deskripsi.toLowerCase().contains(kata);
+
       return cocokKategori && cocokKata;
     }).toList();
   }
 
   Widget _kepala() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Terhubung, Ditemukan, Kembali.',
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-              color: warnaGelap,
-            ),
-          ),
-          const SizedBox(height: 4),
-          const Text(
             'Temukan AmeKey untuk barang kesayanganmu.',
-            style: TextStyle(color: Color(0xFF5B7F7E)),
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w500,
+              color: Color(0xFF5B7F7E),
+            ),
           ),
           const SizedBox(height: 16),
           TextField(
@@ -133,7 +130,9 @@ class _BerandaScreenState extends State<BerandaScreen> {
                 ChoiceChip(
                   label: Text(nama),
                   selected: _filter == nama,
-                  onSelected: (_) => setState(() => _filter = nama),
+                  onSelected: (_) {
+                    setState(() => _filter = nama);
+                  },
                 ),
             ],
           ),
@@ -185,17 +184,48 @@ class _BerandaScreenState extends State<BerandaScreen> {
     );
   }
 
+  Widget _logoAppBar() {
+    return Container(
+      width: 52,
+      height: 52,
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x22000000),
+            blurRadius: 6,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(11),
+        child: Image.asset('assets/images/logo.png', fit: BoxFit.contain),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return HalamanScaffold(
       lebarMaks: 1100,
       appBar: AppBar(
+        toolbarHeight: 68,
+        titleSpacing: 12,
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset('assets/images/logo.png', width: 34, height: 34),
-            const SizedBox(width: 8),
-            const Text('AmeKey Store'),
+            _logoAppBar(),
+            const SizedBox(width: 10),
+            const Flexible(
+              child: Text(
+                'AmeKey Store',
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+            ),
           ],
         ),
         actions: [
@@ -232,6 +262,7 @@ class _BerandaScreenState extends State<BerandaScreen> {
         stream: _produk,
         builder: (context, snapshot) {
           final slivers = <Widget>[SliverToBoxAdapter(child: _kepala())];
+
           if (snapshot.hasError) {
             slivers.add(
               _pesan(
@@ -247,6 +278,7 @@ class _BerandaScreenState extends State<BerandaScreen> {
             );
           } else {
             final daftar = _saring(snapshot.data!);
+
             if (daftar.isEmpty) {
               slivers.add(
                 _pesan(
@@ -260,35 +292,50 @@ class _BerandaScreenState extends State<BerandaScreen> {
               );
             } else {
               slivers.add(
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                  sliver: SliverGrid.builder(
-                    gridDelegate:
-                        const SliverGridDelegateWithMaxCrossAxisExtent(
-                          maxCrossAxisExtent: 240,
-                          mainAxisSpacing: 14,
-                          crossAxisSpacing: 14,
-                          mainAxisExtent: 310,
+                SliverLayoutBuilder(
+                  builder: (context, constraints) {
+                    const jarak = 14.0;
+                    final lebarArea = constraints.crossAxisExtent - 32;
+                    final kolom = (lebarArea / (240 + jarak)).ceil();
+                    final lebarItem = (lebarArea - (kolom - 1) * jarak) / kolom;
+
+                    return SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                      sliver: SliverGrid.builder(
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: kolom,
+                          mainAxisSpacing: jarak,
+                          crossAxisSpacing: jarak,
+                          mainAxisExtent: lebarItem + 130,
                         ),
-                    itemCount: daftar.length,
-                    itemBuilder:
-                        (context, i) => _KartuProduk(produk: daftar[i]),
-                  ),
+                        itemCount: daftar.length,
+                        itemBuilder: (context, i) {
+                          return _KartuProduk(produk: daftar[i]);
+                        },
+                      ),
+                    );
+                  },
                 ),
               );
             }
           }
+
           return CustomScrollView(slivers: slivers);
         },
       ),
       bottomNavigationBar: Consumer<KeranjangProvider>(
         builder: (context, keranjang, _) {
-          if (keranjang.kosong) return const SizedBox.shrink();
+          if (keranjang.kosong) {
+            return const SizedBox.shrink();
+          }
+
           return SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: FilledButton.icon(
-                onPressed: () => _buka(const KeranjangScreen()),
+                onPressed: () {
+                  _buka(const KeranjangScreen());
+                },
                 icon: const Icon(Icons.shopping_cart_outlined),
                 label: Text(
                   'Lihat Keranjang • ${keranjang.jumlahItem} item • '
@@ -326,12 +373,13 @@ class _KartuProduk extends StatelessWidget {
           );
         },
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(
-              child: SizedBox(
-                width: double.infinity,
-                child: GambarProduk(sumber: produk.gambar),
+            AspectRatio(
+              aspectRatio: 1,
+              child: Container(
+                color: warnaMint,
+                child: GambarProduk(sumber: produk.gambar, fit: BoxFit.contain),
               ),
             ),
             Padding(
