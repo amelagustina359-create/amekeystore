@@ -49,13 +49,11 @@ class _DetailProdukScreenState extends State<DetailProdukScreen> {
         jumlah: _jumlah,
       ),
     );
+
     final messenger = ScaffoldMessenger.of(context);
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(
-      SnackBar(
-        content: const Text('Produk ditambahkan ke keranjang'),
-        action: SnackBarAction(label: 'LIHAT', onPressed: _lihatKeranjang),
-      ),
+      const SnackBar(content: Text('Produk ditambahkan ke keranjang')),
     );
   }
 
