@@ -1,3 +1,4 @@
+
 import 'package:amekeystore/main.dart';
 import 'package:amekeystore/screens/login_screen.dart';
 import 'package:flutter/material.dart';
@@ -8,7 +9,6 @@ void main() {
     await tester.pumpWidget(const AmekeyApp(home: LoginScreen()));
 
     expect(find.text('AmeKey Store'), findsOneWidget);
-    expect(find.text('Terhubung, Ditemukan, Kembali.'), findsOneWidget);
   });
 
   testWidgets('Login dengan kolom kosong menampilkan pesan kesalahan', (

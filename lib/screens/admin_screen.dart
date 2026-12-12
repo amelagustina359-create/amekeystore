@@ -15,10 +15,7 @@ import '../widgets/tab_qr_admin.dart';
 import 'pengaturan_toko_screen.dart';
 import 'produk_form_screen.dart';
 
-/// Halaman admin: pesanan (status dan verifikasi pembayaran), produk
-/// (tambah, ubah, hapus), QR pembeli, dan pengaturan toko. Hanya untuk peran
-/// `admin`. Selama halaman ini terbuka, admin diberi tahu bila ada pesanan atau
-/// bukti transfer baru.
+/// Halaman admin: pesanan, produk, QR pembeli, dan pengaturan toko.
 class AdminScreen extends StatefulWidget {
   const AdminScreen({super.key});
 
@@ -50,9 +47,11 @@ class _AdminScreenState extends State<AdminScreen> {
   void _olahData(List<Pesanan> daftar) {
     final baru = <Pesanan>[];
     final bukti = <Pesanan>[];
+
     if (!_pertama) {
       for (final p in daftar) {
         final lama = _bayarSebelumnya[p.id];
+
         if (lama == null) {
           baru.add(p);
         } else if (lama != 'Menunggu Verifikasi' &&
@@ -61,10 +60,13 @@ class _AdminScreenState extends State<AdminScreen> {
         }
       }
     }
+
     _bayarSebelumnya
       ..clear()
       ..addEntries(daftar.map((p) => MapEntry(p.id, p.statusBayar)));
+
     _pertama = false;
+
     if (!mounted) return;
 
     setState(() {
@@ -79,18 +81,22 @@ class _AdminScreenState extends State<AdminScreen> {
     });
 
     final pesan = <String>[];
+
     if (baru.length == 1) {
       pesan.add(
-        'Pesanan baru ${baru.first.nomorPesanan} dari ${baru.first.namaPenerima}',
+        'Pesanan baru ${baru.first.nomorPesanan} '
+        'dari ${baru.first.namaPenerima}',
       );
     } else if (baru.length > 1) {
       pesan.add('${baru.length} pesanan baru masuk');
     }
+
     if (bukti.length == 1) {
       pesan.add('Bukti transfer baru untuk ${bukti.first.nomorPesanan}');
     } else if (bukti.length > 1) {
       pesan.add('${bukti.length} bukti transfer baru');
     }
+
     if (pesan.isEmpty) return;
 
     final messenger = ScaffoldMessenger.of(context);
@@ -103,6 +109,42 @@ class _AdminScreenState extends State<AdminScreen> {
     );
   }
 
+  /// Menampilkan informasi pesanan yang perlu ditindaklanjuti.
+  void _bukaNotifikasi() {
+    showDialog<void>(
+      context: context,
+      builder:
+          (dialogContext) => AlertDialog(
+            title: const Row(
+              children: [
+                Icon(Icons.notifications_active_outlined),
+                SizedBox(width: 8),
+                Flexible(child: Text('Notifikasi Pesanan')),
+              ],
+            ),
+            content: Text(
+              _perluTindakan > 0
+                  ? 'Ada $_perluTindakan pesanan yang perlu diperiksa. '
+                      'Silakan buka tab Pesanan.'
+                  : 'Tidak ada pesanan yang perlu diperiksa.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(dialogContext);
+                  DefaultTabController.of(context).animateTo(0);
+                },
+                child: const Text('Lihat Pesanan'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext),
+                child: const Text('Tutup'),
+              ),
+            ],
+          ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -112,6 +154,17 @@ class _AdminScreenState extends State<AdminScreen> {
         appBar: AppBar(
           title: const Text('Admin AmeKey'),
           actions: [
+            // Ikon lonceng notifikasi pesanan.
+            IconButton(
+              tooltip: 'Notifikasi pesanan',
+              onPressed: _bukaNotifikasi,
+              icon: Badge(
+                isLabelVisible: _perluTindakan > 0,
+                label: Text('$_perluTindakan'),
+                child: const Icon(Icons.notifications_outlined),
+              ),
+            ),
+
             IconButton(
               tooltip: 'Pengaturan toko',
               icon: const Icon(Icons.storefront_outlined),
@@ -168,17 +221,22 @@ class _TabPesanan extends StatelessWidget {
         if (snapshot.hasError) {
           return const Center(child: Text('Data gagal dimuat.'));
         }
+
         if (!snapshot.hasData) {
           return const Center(
             child: CircularProgressIndicator(color: warnaUtama),
           );
         }
+
         final daftar = snapshot.data!;
+
         if (daftar.isEmpty) {
           return const Center(child: Text('Belum ada pesanan masuk'));
         }
+
         final menunggu =
             daftar.where((e) => e.statusBayar == 'Menunggu Verifikasi').length;
+
         return ListView.builder(
           padding: const EdgeInsets.all(16),
           itemCount: daftar.length + 1,
@@ -193,6 +251,7 @@ class _TabPesanan extends StatelessWidget {
                 ),
               );
             }
+
             return PesananCard(pesanan: daftar[i - 1], admin: true);
           },
         );
@@ -206,12 +265,14 @@ class _TabProduk extends StatelessWidget {
 
   Future<void> _buka(BuildContext context, [Produk? produk]) async {
     final messenger = ScaffoldMessenger.of(context);
+
     final hasil = await Navigator.push<String>(
       context,
       MaterialPageRoute<String>(
         builder: (_) => ProdukFormScreen(produk: produk),
       ),
     );
+
     if (hasil != null) {
       messenger.showSnackBar(SnackBar(content: Text(hasil)));
     }
@@ -219,6 +280,7 @@ class _TabProduk extends StatelessWidget {
 
   Future<void> _hapus(BuildContext context, Produk produk) async {
     final messenger = ScaffoldMessenger.of(context);
+
     final yakin = await showDialog<bool>(
       context: context,
       builder:
@@ -237,7 +299,9 @@ class _TabProduk extends StatelessWidget {
             ],
           ),
     );
+
     if (yakin != true) return;
+
     try {
       await ProdukService.hapus(produk.id);
       messenger.showSnackBar(const SnackBar(content: Text('Produk dihapus')));
@@ -250,6 +314,7 @@ class _TabProduk extends StatelessWidget {
 
   Future<void> _impor(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
+
     final yakin = await showDialog<bool>(
       context: context,
       builder:
@@ -271,7 +336,9 @@ class _TabProduk extends StatelessWidget {
             ],
           ),
     );
+
     if (yakin != true) return;
+
     try {
       final jumlah = await ProdukService.imporDariKatalogGithub();
       messenger.showSnackBar(SnackBar(content: Text('$jumlah produk diimpor')));
@@ -288,12 +355,15 @@ class _TabProduk extends StatelessWidget {
         if (snapshot.hasError) {
           return const Center(child: Text('Produk gagal dimuat.'));
         }
+
         if (!snapshot.hasData) {
           return const Center(
             child: CircularProgressIndicator(color: warnaUtama),
           );
         }
+
         final daftar = snapshot.data!;
+
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
@@ -320,6 +390,7 @@ class _TabProduk extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
+
             if (daftar.isEmpty)
               const Padding(
                 padding: EdgeInsets.all(24),
@@ -328,6 +399,7 @@ class _TabProduk extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
               ),
+
             for (final produk in daftar)
               Card(
                 color: Colors.white,
